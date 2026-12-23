@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>第三部分小结：稳定性与相对稳定性</title>
+<link rel="stylesheet" href="../../../theme/theme.css?v=232">
+<script src="../../../theme/mathjax/mathjax-render.js"></script>
+<script src="../../../theme/mathjax/tex-chtml.js"></script>
+<script src="../../../theme/mathjax/mjx/input/tex/extensions/color.js"></script>
+<script src="../../../theme/act-base.js?v=232" defer></script>
+<style>
+  .wrap { display:flex; flex-direction:column; justify-content:space-evenly; height:100%; min-height:0; gap:16px; }
+  .ln { background:#fff; border:2px solid var(--line); border-radius:16px; padding:20px 28px; display:flex; align-items:center; gap:22px; }
+  .no { flex:none; width:50px; height:50px; border-radius:50%; background:var(--blue); color:#fff; font-size:27px; font-weight:800; display:grid; place-items:center; }
+  .t { flex:none; width:230px; font-size:29px; font-weight:800; color:var(--navy); }
+  .body { flex:1; font-size:25px; line-height:1.62; color:var(--ink); }
+  .body b { color:var(--navy); }
+  .fx { flex:none; font-size:26px; padding:8px 18px; margin-left:8px; }
+  .warn-i { color:#F5821F; font-weight:700; }
+</style>
+</head>
+<body data-title="第三部分小结：稳定性与相对稳定性" data-page="81 / 95">
+<div class="act-stage"><div class="act-slide">
+  <div class="act-body">
+    <div class="wrap">
+      <div class="ln" data-step="1"><span class="no">1</span><span class="t">Nyquist 判据</span><span class="body">查 <b>P</b>（开环右半极点数，已知）→ 数 <b>N</b>（闭合曲线<span class="kw-r">逆时针包围 (−1, j0)</span> 的圈数）→ 算 <b>Z</b>：<b>Z = 0 ⇔ 闭环稳定</b>。<span class="warn-i">⚠ 非最小相位系统只能用 Nyquist 图判稳。</span></span><span class="mathbox math fx eqline tex tex-d">Z = P - N</span></div>
+      <div class="ln" data-step="2"><span class="no">2</span><span class="t">画图四步</span><span class="body"><b>正频段</b>（ω：0⁺→+∞）→ <b>镜像负频段</b> → <b>高频打结</b>（收于原点）→ <b>低频补弧</b>（顺时针补 ν×180°）——拼成闭合曲线后再数 N。</span></div>
+      <div class="ln" data-step="3"><span class="no">3</span><span class="t">条件稳定</span><span class="body">稳定性<b>随参数取值而改变</b>——从 Nyquist 图上读出使闭环稳定的<b>参数取值范围</b>（曲线与实轴的交点随 K 移动）。</span></div>
+      <div class="ln" data-step="4"><span class="no">4</span><span class="t">两个裕量</span><span class="body"><b>相角裕量 γ</b>：|G|=1 处相角距 −180° 还差多少度；<b>幅值裕量 K<sub>g</sub></b>：∠G=−180° 处幅值距 1 还差多少倍——Nyquist 图、Bode 图都能读。</span><span class="mathbox math fx eqline tex tex-d">K_{g}=\dfrac{1}{|G(j\omega_{g})|}</span></div>
+    </div>
+  </div>
+</div></div>
+</body>
+</html>

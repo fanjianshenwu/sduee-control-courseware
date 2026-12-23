@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>④ 滞后—超前校正</title>
+<link rel="stylesheet" href="../../../theme/theme.css?v=221">
+<script src="../../../theme/mathjax/mathjax-render.js"></script>
+<script src="../../../theme/mathjax/tex-chtml.js"></script>
+<script src="../../../theme/mathjax/mjx/input/tex/extensions/color.js"></script>
+<script src="../../../theme/act-base.js?v=221" defer></script>
+<script src="../fig.js"></script>
+<script src="../data/laglead.js"></script>
+<style>
+  .row{display:flex;gap:22px;height:100%;min-height:0}
+  .lft{flex:.92;display:flex;flex-direction:column;gap:12px;min-height:0}
+  .act-card{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  .act-card>.bd{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:12px;padding:12px 20px}
+  .when{display:flex;gap:12px;align-items:flex-start;background:var(--sky);border-radius:12px;padding:10px 14px;
+    font-size:20.5px;line-height:1.5}
+  .when .tag{flex:none;background:var(--blue);color:#fff;font-weight:700;font-size:18px;
+    border-radius:8px;padding:3px 12px;margin-top:3px}
+  .when.no .tag{background:#C02A20}
+  .when.yes .tag{background:#0E7A36}
+  .eq{background:var(--sky);border-radius:12px;padding:9px 12px;text-align:center;font-size:21px;line-height:1.6}
+  .split{display:flex;gap:12px;align-items:stretch}
+  .split .half{flex:1;background:var(--sky);border-radius:12px;padding:10px 14px;font-size:20px;line-height:1.5}
+  .split .half .h{font-weight:700;color:var(--navy);font-size:20.5px}
+  .figc{flex:1.18;display:flex;flex-direction:column;overflow:hidden;position:relative}
+  .figc .bd2{flex:1;display:grid;place-items:center;background:#fff;padding:4px 8px;min-height:0}
+  .figc svg{width:100%;height:100%}
+</style>
+</head>
+<body data-title="④ 滞后—超前校正" data-page="39 / 53">
+<div class="act-stage"><div class="act-slide">
+
+<div class="act-body has-note">
+  <div class="row">
+    <div class="lft">
+      <div class="act-card" style="flex:1.08">
+        <div class="hd">何时用？——单打一不奏效时</div>
+        <div class="bd">
+          <div class="when no"><span class="tag">单独超前</span><div>要求 <span class="tex">\omega_{c0}<\omega_{c}^{*}</span> 且幅值允许增加；<span class="tex">\omega_{c}</span> 附近相角滞后急剧增加时，超前角补不上。</div></div>
+          <div class="when no"><span class="tag">单独滞后</span><div>要求 <span class="tex">\omega_{c0}>\omega_{c}^{*}</span> 且带宽允许压缩；带宽不能再压、又要大幅抬增益时则不奏效。</div></div>
+          <div class="when yes"><span class="tag">滞后—超前</span><div><b>稳态精度与暂态指标都要大幅度改善</b>时，两者结合使用。</div></div>
+        </div>
+      </div>
+      <div class="act-card" style="flex:1.12">
+        <div class="hd">策略：两段分工</div>
+        <div class="bd">
+          <div class="split">
+            <div class="half" data-step="1"><div class="h">滞后部分 → 稳态</div><div>低频衰减段压中频、换取增益裕量，改善稳态精度。</div></div>
+            <div class="half" data-step="2"><div class="h">超前部分 → 暂态</div><div>在新 <span class="tex">\omega_{c}</span> 附近补相角，保证 γ 与响应速度。</div></div>
+          </div>
+          <div data-step="3" style="display:flex;flex-direction:column;gap:12px">
+            <div style="font-size:20.5px;line-height:1.5">先滞后压高频，再超前补相角：</div>
+            <div class="eq"><span class="tex">G_{c}(s)=\frac{T_{1}s+1}{\beta T_{1}s+1}\cdot\frac{T_{2}s+1}{\dfrac{T_{2}}{\beta}s+1}\quad(\beta>1)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="act-card figc">
+      <div class="hd"><span style="flex:1">滞后—超前装置的 Bode 图（T=1，β=10）</span></div>
+      <div class="bd2"><svg id="fig"></svg></div>
+    </div>
+  </div>
+</div>
+<div class="act-note"><span class="lead">分工</span><span>低频段像<span class="kw-r">滞后</span>（衰减、抬稳态），高频段像<span class="kw-r">超前</span>（补相角、保带宽）——一副装置，两段分工。</span></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const D = BD.data.laglead;
+  D.marks = [];                 /* 转折频率与电平改为页面自绘、第③步出现 */
+  const F = BD.figure("fig", "laglead", { mag: true, phase: true, static: true, asym: false });
+  const PM = F.panelOf("mag"), PP = F.panelOf("phase");
+  /* 图线分步化：① 滞后部分（蓝）；② 合成曲线（红，滞后淡化参照）；③ 转折频率与 −20lgβ 电平 */
+  const g1 = F.mk("g", {}, F.svg), g2 = F.mk("g", {}, F.svg), g3 = F.mk("g", {}, F.svg);
+  /* 两条渐近线改页面自绘，随所属曲线出现 */
+  function asym(g, pts, color) {
+    const P = pts.map(q => [F.X(q[0]), F.Y(PM, q[1])]);
+    F.mk("path", { d: F.toPath(F.clipPoly(P, PM)), fill: "none", stroke: color,
+      "stroke-width": 2.6, "stroke-dasharray": "9 6", opacity: .9, "clip-path": `url(#${PM.clip})` }, g);
+  }
+  asym(g1, D.mag.asym[0].pts, "#1D3FA0");   /* 滞后部分渐近线 */
+  asym(g2, D.mag.asym[1].pts, "#F5821F");   /* 合成渐近线 */
+  F.tx(g1, F.X(20), F.Y(PM, -19), "滞后部分", { fs: 22, fill: "#1D3FA0", b: 1 });
+  F.tx(g2, F.X(23), F.Y(PM, 2.2), "合成 G_{c}", { fs: 22, fill: "#C02A20", b: 1 });
+  /* ③ 三个转折频率（贯穿双图）+ 中频电平 */
+  [[0.1, "1/(βT)=0.1", 20], [1.0, "1/T=1", 46], [10.0, "1/(αT)=10", 52]].forEach(function (a) {
+    const x = F.X(a[0]);
+    [PM, PP].forEach(p => F.mk("line", { x1: x, y1: p.y0, x2: x, y2: p.y1, stroke: "#5B6B8C",
+      "stroke-width": 2.2, "stroke-dasharray": "7 5", opacity: .8, "clip-path": `url(#${p.clip})` }, g3));
+    F.tx(g3, x, PM.y0 + a[2], a[1], { fs: 21, fill: "#5B6B8C", b: 1 });
+  });
+  (function () {
+    const y = F.Y(PM, -20), x0 = F.X(1), x1 = F.X(10);
+    F.mk("line", { x1: x0, y1: y, x2: x1, y2: y, stroke: "#F5821F", "stroke-width": 2.2,
+      "stroke-dasharray": "6 5", opacity: .9 }, g3);
+    F.tx(g3, (x0 + x1) / 2, y - 12, "−20lgβ=−20 dB", { fs: 21, fill: "#F5821F", b: 1 });
+  })();
+  function paint() {
+    const c = ACT.step.cur;
+    F.setOp(0, c >= 1 ? (c >= 2 ? .3 : 1) : 0);   /* 滞后 mag */
+    F.setOp(2, c >= 1 ? (c >= 2 ? .3 : 1) : 0);   /* 滞后 phase */
+    F.setOp(1, c >= 2 ? 1 : 0);                   /* 合成 mag */
+    F.setOp(3, c >= 2 ? 1 : 0);                   /* 合成 phase */
+    g1.style.display = c >= 1 ? "" : "none";
+    g2.style.display = c >= 2 ? "" : "none";
+    g3.style.display = c >= 3 ? "" : "none";
+    g1.style.opacity = c >= 2 ? .35 : 1;
+  }
+  const S = ACT.step, _n = S.next.bind(S), _r = S.reset.bind(S);
+  S.next = function () { const d = _n(); paint(); return d; };
+  S.reset = function () { _r(); paint(); };
+  window.prev = function () { const n = Math.max(0, S.cur - 1); S.reset(); for (let i = 0; i < n; i++) S.next(); };
+  paint();
+});
+</script>
+<script>/* qa-steps：截图自验钩子，?steps=N 自动前进 N 步（播放时不生效） */window.addEventListener("load",()=>setTimeout(()=>{const n=+(new URLSearchParams(location.search)).get("steps")||0;if(n){document.querySelectorAll("[data-step]").forEach(e=>e.style.transition="none");for(let i=0;i<n;i++)ACT.step.next();}},350));</script>
+</div></div>
+</body>
+</html>

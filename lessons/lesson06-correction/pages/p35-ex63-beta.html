@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>例6-3：选 ωc2 与 β</title>
+<link rel="stylesheet" href="../../../theme/theme.css?v=221">
+<script src="../../../theme/mathjax/mathjax-render.js"></script>
+<script src="../../../theme/mathjax/tex-chtml.js"></script>
+<script src="../../../theme/mathjax/mjx/input/tex/extensions/color.js"></script>
+<script src="../../../theme/act-base.js?v=221" defer></script>
+<script src="../fig.js"></script>
+<script src="../data/ex63.js"></script>
+<style>
+  .row{display:flex;gap:22px;height:100%;min-height:0}
+  .lft{flex:.9;display:flex;flex-direction:column;gap:12px;min-height:0}
+  .act-card{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  .act-card>.bd{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:7px;padding:10px 18px}
+  .calc{display:flex;gap:12px;align-items:flex-start}
+  .calc .num{flex:none;width:34px;height:34px;margin-top:2px;border-radius:50%;background:var(--blue);
+    color:#fff;font-weight:700;font-size:19px;display:grid;place-items:center}
+  .calc .cx{flex:1;min-width:0;font-size:20px;line-height:1.5;display:flex;flex-direction:column;gap:10px}
+  .calc .got{font-weight:700;color:var(--navy)}
+  .calc .got b{color:var(--danger)}
+  .eq{background:var(--sky);border-radius:12px;padding:8px 12px;text-align:center;font-size:20.5px;line-height:1.55}
+  .dualnote{flex:none;font-size:17.5px;color:var(--ink);background:#F6F8FC;border:1.5px dashed var(--line);
+    border-radius:10px;padding:8px 14px;line-height:1.5}
+  .figc{flex:1.2;display:flex;flex-direction:column;overflow:hidden;position:relative}
+  .figc .bd2{flex:1;display:grid;place-items:center;background:#fff;padding:4px 8px;min-height:0}
+  .figc svg{width:100%;height:100%}
+</style>
+</head>
+<body data-title="例6-3：选 ωc2 与 β" data-page="36 / 53">
+<div class="act-stage"><div class="act-slide">
+
+<div class="act-body has-note">
+  <div class="row">
+    <div class="lft">
+      <div class="act-card" style="flex:1">
+        <div class="hd">② 选 <span class="tex">\omega_{c2}</span>：相频上找 <span class="tex">\gamma^{*}+\varepsilon</span></div>
+        <div class="bd" data-step="1">
+          <div class="calc"><span class="num">1</span><div class="cx">
+            <div>取 <span class="tex">\varepsilon=10^{\circ}</span> 预补滞后附加相角，在未校相频上找 <span class="tex">\gamma_{0}=45^{\circ}</span> 的点。</div>
+            <div class="eq"><span class="tex">\varphi_{0}(\omega_{c2})=-135^{\circ}\;\Rightarrow\;\omega_{c2}=0.56</span></div>
+          </div></div>
+        </div>
+      </div>
+      <div class="act-card" style="flex:1">
+        <div class="hd">③ 定 <span class="tex">\beta</span>：量未校在 <span class="tex">\omega_{c2}</span> 处的幅值</div>
+        <div class="bd" data-step="2">
+          <div class="calc"><span class="num">2</span><div class="cx">
+            <div>要在此处穿过 0dB，须压下的分贝数 = 未校此处幅值。</div>
+            <div class="eq"><span class="tex">L_{0}(0.56)\approx26\,\mathrm{dB}\approx20\lg\beta\;\Rightarrow\;\beta=20</span></div>
+          </div></div>
+        </div>
+      </div>
+      <div class="act-card" style="flex:1.05">
+        <div class="hd">④ 定 T，写出 <span class="tex">G_{c}(s)</span></div>
+        <div class="bd" data-step="3">
+          <div class="calc"><span class="num">3</span><div class="cx">
+            <div>取高端转折频率 <span class="tex">\dfrac{1}{T}=\dfrac{\omega_{c2}}{5}\approx0.1</span>，则 <span class="tex">T=10</span>。</div>
+            <div class="eq"><span class="tex">G_{c}(s)=\dfrac{1}{10}\dfrac{s+0.1}{s+0.005}=2\dfrac{10s+1}{200s+1}</span></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+    <div class="act-card figc">
+      <div class="hd"><span style="flex:1">在未校 Bode 图上选 ωc2 与 β（G₀ 蓝、Gc 绿）</span></div>
+      <div class="bd2"><svg id="fig"></svg></div>
+    </div>
+  </div>
+</div>
+<div class="act-note"><span class="lead">一条链</span><span>相频上找 <span class="tex">45^{\circ}</span> 定 <span class="tex">\omega_{c2}</span> → 幅频上量约 <span class="tex">26\,\mathrm{dB}</span> 定 β → 取 <span class="tex">1/T=0.1</span>——<span class="kw-r">三个读数一条链</span>。</span></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const E = BD.data.ex63, M = E.meta;
+  /* 所有标记点均从对应曲线插值，确保圆点严格落在曲线上。 */
+  function sample(c, w) {
+    const p = c.pts;
+    let i = 1;
+    while (i < p.length - 1 && p[i][0] < w) i++;
+    const a = p[i - 1], b = p[i], t = (Math.log(w) - Math.log(a[0])) / (Math.log(b[0]) - Math.log(a[0]));
+    return a[1] + (b[1] - a[1]) * Math.max(0, Math.min(1, t));
+  }
+  /* 保留完整相频曲线；只显示本题所需的未校 G0 与滞后装置 Gc。 */
+  BD.data["t35"] = { xlim: E.xlim,
+    mag: { ylim: E.mag.ylim, curves: [E.mag.curves[0], E.mag.curves[1]], asym: [] },
+    phase: { ylim: [E.phase.ylim[0], 0], curves: [E.phase.curves[0], E.phase.curves[1]], asym: [] },
+    marks: [] };
+  const WC2 = 0.56, PHI = sample(E.phase.curves[0], WC2), L0 = sample(E.mag.curves[0], WC2);
+  const F = BD.figure("fig", "t35", { mag: true, phase: true, static: true, zoom: false });
+  const PM = F.panelOf("mag"), PP = F.panelOf("phase");
+  F.setOp(1, 0); F.setOp(3, 0);
+  const g1 = F.mk("g", {}, F.svg), g2 = F.mk("g", {}, F.svg);
+  const x = F.X(WC2);
+  [PM, PP].forEach(p => F.mk("line", { x1: x, y1: p.y0, x2: x, y2: p.y1, stroke: "#D63A2F",
+    "stroke-width": 2.2, "stroke-dasharray": "7 5", opacity: .8, "clip-path": `url(#${p.clip})` }, g1));
+  F.tx(g1, x + 12, PM.y0 + 22, "ω_{c2}=0.56", { fs: 22, fill: "#D63A2F", b: 1, an: "start" });
+  (function () {
+    const yP = F.Y(PP, PHI), y180 = F.Y(PP, -180);
+    F.mk("circle", { cx: x, cy: yP, r: 9, fill: "#1D3FA0", stroke: "#fff", "stroke-width": 2.5 }, g1);
+    F.mk("line", { x1: x, y1: yP, x2: x, y2: y180, stroke: "#1D3FA0", "stroke-width": 3.4 }, g1);
+    F.tx(g1, x + 14, yP - 20, "φ_{0}(0.56)≈−135°", { fs: 22, fill: "#1D3FA0", b: 1, an: "start" });
+    F.tx(g1, x - 20, (yP + y180) / 2 + 10, "γ+ε=45°", { fs: 21, fill: "#1D3FA0", b: 1, an: "end" });
+  })();
+  (function () {
+    const yL = F.Y(PM, L0), y0 = F.Y(PM, 0), wHF = 100, xC = F.X(wHF), yC = F.Y(PM, sample(E.mag.curves[1], wHF));
+    F.mk("circle", { cx: x, cy: yL, r: 9, fill: "#1D3FA0", stroke: "#fff", "stroke-width": 2.5 }, g2);
+    F.mk("line", { x1: x, y1: yL, x2: x, y2: y0, stroke: "#1D3FA0", "stroke-width": 3.4 }, g2);
+    F.tx(g2, x - 16, (yL + y0) / 2 - 6, "L_{0}(0.56)≈26dB", { fs: 22, fill: "#1D3FA0", b: 1, an: "end" });
+    F.tx(g2, PM.x0 + 24, PM.y1 - 18, "课本读图：20lgβ≈26dB → β=20", { fs: 21, fill: "#D63A2F", b: 1, an: "start" });
+    F.mk("circle", { cx: xC, cy: yC, r: 8, fill: "#0E7A36", stroke: "#fff", "stroke-width": 2.5 }, g2);
+    F.tx(g2, xC - 16, yC - 20, "G_{c}：高频约 −20dB", { fs: 21, fill: "#0E7A36", b: 1, an: "end" });
+  })();
+  function paint() {
+    const c = ACT.step.cur;
+    g1.style.display = c >= 1 ? "" : "none";
+    g2.style.display = c >= 2 ? "" : "none";
+    F.setOp(1, c >= 2 ? 1 : 0);   /* Gc 幅频随第②步出现 */
+    F.setOp(3, c >= 3 ? 1 : 0);   /* Gc 相频随第③步出现 */
+  }
+  const S = ACT.step, _n = S.next.bind(S), _r = S.reset.bind(S);
+  S.next = function () { const d = _n(); paint(); return d; };
+  S.reset = function () { _r(); paint(); };
+  window.prev = function () { const n = Math.max(0, S.cur - 1); S.reset(); for (let i = 0; i < n; i++) S.next(); };
+  paint();
+});
+</script>
+<script>/* qa-steps：截图自验钩子，?steps=N 自动前进 N 步（播放时不生效） */window.addEventListener("load",()=>setTimeout(()=>{const n=+(new URLSearchParams(location.search)).get("steps")||0;if(n){document.querySelectorAll("[data-step]").forEach(e=>e.style.transition="none");for(let i=0;i<n;i++)ACT.step.next();}},350));</script>
+</div></div>
+</body>
+</html>

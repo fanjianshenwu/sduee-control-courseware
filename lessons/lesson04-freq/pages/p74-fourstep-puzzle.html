@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>3.3 四步拼图法：拼画闭合 Nyquist 曲线</title>
+<link rel="stylesheet" href="../../../theme/theme.css?v=232">
+<script src="../../../theme/mathjax/mathjax-render.js"></script>
+<script src="../../../theme/mathjax/tex-chtml.js"></script>
+<script src="../../../theme/mathjax/mjx/input/tex/extensions/color.js"></script>
+<script src="../../../theme/act-base.js?v=232" defer></script>
+<style>
+  .col-wrap { display:flex; flex-direction:column; gap:14px; height:100%; min-height:0; }
+  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .stp { background:#fff; border:2px solid var(--line); border-radius:13px; padding:12px 14px; font-size:18px; line-height:1.5; }
+  .stp .no { display:inline-grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--blue); color:#fff; font-weight:800; font-size:17px; margin-right:8px; }
+  .stp b { color:var(--navy); }
+  .stp .tg { font-weight:800; }
+  .atlas { flex:1; display:flex; flex-direction:column; overflow:hidden; min-height:0; }
+  .atlas .bd { flex:1; display:flex; flex-direction:column; padding:10px 18px 8px; min-height:0; }
+  .icons { flex:1; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; min-height:0; }
+  .ico { background:#F8FAFF; border:1.6px solid #C9D6F2; border-radius:12px; padding:6px 8px 8px; display:flex; flex-direction:column; align-items:center; min-height:0; }
+  .ico svg { flex:1; width:100%; min-height:0; }
+  .ico .cp { font-size:17px; line-height:1.42; text-align:center; color:var(--ink); margin-top:2px; }
+  .ico .cp b { color:var(--navy); font-size:17.5px; }
+  .why { background:var(--sky); border-radius:11px; padding:10px 16px; font-size:19px; line-height:1.55; margin-top:10px; }
+  .why b { color:var(--navy); }
+</style>
+</head>
+<body data-title="3.3 四步拼图法：拼画闭合 Nyquist 曲线" data-page="74 / 95">
+<div class="act-stage"><div class="act-slide">
+  <div class="act-body has-note">
+    <div class="col-wrap">
+      <div class="steps">
+        <div class="stp"><span class="no">1</span><b>画正频段</b><br>画出 ω：0⁺→+∞ 的<span class="tg" style="color:#D63A2F">极坐标图（红实线）</span>——就是前面已会的极坐标图。</div>
+        <div class="stp"><span class="no">2</span><b>镜像负频段</b><br>以<span class="kw-r">实轴为对称轴</span>补画 ω：−∞→0⁻ 段（<span class="tg" style="color:#2B5CE6">蓝虚线</span>）——共轭对称。</div>
+        <div class="stp"><span class="no">3</span><b>高频端打结</b><br>n &gt; m（严格真分式）时，ω=±∞ 两端都<span class="kw-r">收敛于原点</span>，在此相接。</div>
+        <div class="stp"><span class="no">4</span><b>低频端补线</b><br>ν 型系统从 ω=0⁻ 端<span class="kw-r">顺时针补 ν×180°</span> 的 ∞ 圆弧（<span class="tg" style="color:#E06D00">橙虚线·闪烁</span>）至 ω=0⁺ 端（ν=0 不补）。</div>
+      </div>
+      <div class="act-card atlas">
+        <div class="hd">低频补线图鉴：补多少，只看型别 ν<span style="margin-left:auto;font-size:14.5px;font-weight:400;color:#C9D6F2"><b style="color:#FF8A7A">红实线</b>＝正频段　<b style="color:#9DB8FF">蓝虚线</b>＝镜像段　<b style="color:#F5B26B">橙虚线·闪烁</b>＝低频补弧（|G|→∞）</span></div>
+        <div class="bd">
+          <div class="icons">
+            <div class="ico"><svg data-icon="0" viewBox="0 0 170 150"></svg><div class="cp"><b>0 型</b>：起点 (K, j0) 有限值<br>已自闭合，<b>不补线</b></div></div>
+            <div class="ico"><svg data-icon="1" viewBox="0 0 170 150"></svg><div class="cp"><b>I 型</b>：低频端 ∞∠−90°<br>顺时针补 <b>180° 半圆</b></div></div>
+            <div class="ico"><svg data-icon="2" viewBox="0 0 170 150"></svg><div class="cp"><b>II 型</b>：低频端 ∞∠−180°<br>顺时针补 <b>360° 整圆</b></div></div>
+            <div class="ico"><svg data-icon="3" viewBox="0 0 170 150"></svg><div class="cp"><b>III 型</b>：低频端 ∞∠−270°<br>顺时针补 <b>540° 一圈半</b></div></div>
+          </div>
+          <div class="why"><b>为什么顺时针</b>：原点处极点用 <span class="tex">s=\varepsilon e^{j\theta}</span> 小半圆绕开，θ：−90°→+90°（逆时针）；而 <span class="tex">G(s)H(s)\approx\dfrac{K}{(\varepsilon e^{j\theta})^{\nu}}=\infty\,e^{-j\nu\theta}</span>——相角 <span class="tex">-\nu\theta</span> 随 θ 增大而<span class="kw-r">减小</span>，故顺时针转过 ν×180°。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="act-note"><span class="lead">用法</span><span>先正频、再镜像、高频打结、低频按 ν 补弧——例 4-10 的闭合曲线就是这样拼出来的；下一页例 4-12（ν=3）用此法可大幅简化绘制。</span></div>
+</div></div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const NS = "http://www.w3.org/2000/svg";
+  const RED = "#D63A2F", BLU = "#2B5CE6", ORG = "#E06D00", GRY = "#5B6B8C";
+  function drawIcon(svg, kind) {
+    const mk = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); (parent || svg).appendChild(n); return n; };
+    const tri = (x, y, deg, col) => mk("path", { d: "M-5.2,-4 L6,0 L-5.2,4 Z", fill: col, transform: "translate(" + x.toFixed(1) + "," + y.toFixed(1) + ") rotate(" + deg.toFixed(1) + ")" });
+    const badge = (x, y, s) => { const t = mk("text", { x, y, "font-size": 19, "font-weight": 800, fill: ORG, "text-anchor": "middle", "font-family": "Cambria Math,STIX Two Math,Georgia,Microsoft YaHei,sans-serif" }); t.textContent = s; t.setAttribute("style", "paint-order:stroke;stroke:#FFFFFF;stroke-width:5;stroke-linejoin:round"); };
+    const pathD = pts => pts.map((p, j) => (j ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join("");
+    const arrowOn = (pts, frac, col) => {           // 点列 frac 处沿行进方向画箭头
+      const i = Math.max(1, Math.min(pts.length - 2, Math.round(frac * (pts.length - 1))));
+      const a = pts[i - 1], c = pts[i + 1];
+      tri(pts[i][0], pts[i][1], Math.atan2(c[1] - a[1], c[0] - a[0]) * 180 / Math.PI, col);
+    };
+    // 坐标轴（箭头用手绘三角，避免 marker 在小 viewBox 下错位）
+    mk("line", { x1: 12, y1: 76, x2: 152, y2: 76, stroke: GRY, "stroke-width": 1.3 });
+    tri(154, 76, 0, GRY);
+    mk("line", { x1: 85, y1: 142, x2: 85, y2: 22, stroke: GRY, "stroke-width": 1.3 });
+    tri(85, 20, -90, GRY);
+    mk("circle", { cx: 85, cy: 76, r: 3, fill: GRY });
+    const arcPix = (cx, cy, r, a0, a1, n) => {       // 像素坐标圆弧点列（仅 0 型示意用）
+      const pts = [];
+      for (let j = 0; j <= n; j++) { const ph = (a0 + (a1 - a0) * j / n) * Math.PI / 180; pts.push([cx + r * Math.cos(ph), cy - r * Math.sin(ph)]); }
+      return pts;
+    };
+    if (kind === 0) {
+      // 0 型（如 K/(Ts+1)）：闭合圆——下半红实线（正频段）、上半蓝虚线（镜像段），已自闭合不补线
+      const pos = arcPix(110, 76, 25, 0, -180, 60);
+      const neg = arcPix(110, 76, 25, 180, 0, 60);
+      mk("path", { d: pathD(neg), fill: "none", stroke: BLU, "stroke-width": 2.2, "stroke-dasharray": "6 4.5" });
+      mk("path", { d: pathD(pos), fill: "none", stroke: RED, "stroke-width": 2.6 });
+      arrowOn(neg, 0.5, BLU); arrowOn(pos, 0.5, RED);
+      mk("circle", { cx: 135, cy: 76, r: 4, fill: RED });
+      mk("path", { d: "M120,114 l5,6 l9,-12", fill: "none", stroke: "#1E9E57", "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round" });
+      return;
+    }
+    // Ⅰ/Ⅱ/Ⅲ 型：真实支路（数据坐标）+ 两端切向匹配 Bézier 衔接 + ∞ 补弧——四段拼成完整闭合路径
+    const div = (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; };
+    const cfg = [,
+      { G: w => div([1, 0], [-w * w, w]), nu: 1, Rlo: 1.6, bg: [40, 42, "180°"], af: [0.5] },                            // Ⅰ型：1/(s(s+1))
+      { G: w => div([1, 0], [-w * w, -w * w * w]), nu: 2, Rlo: 2.0, bg: [52, 40, "360°"], af: [0.38] },                  // Ⅱ型：1/(s²(s+1))
+      { G: w => div([2 - w * w, 3 * w], [0, -w * w * w]), nu: 3, Rlo: 2.4, bg: [126, 42, "540°"], af: [1 / 6, 0.5, 5 / 6] } // Ⅲ型：2(s+1)(0.5s+1)/s³（同例 4-12）
+    ][kind];
+    const { G, nu, Rlo, bg, af } = cfg;
+    const Rarc = 2.3 * Rlo, SC = 56 / Rarc;
+    const P = v => [85 + v[0] * SC, 76 - v[1] * SC];
+    const absG = w => { const g = G(w); return Math.hypot(g[0], g[1]); };
+    const solveW = R => { let lo = 1e-3, hi = 60; for (let k = 0; k < 80; k++) { const m = Math.sqrt(lo * hi); if (absG(m) > R) lo = m; else hi = m; } return Math.sqrt(lo * hi); };
+    const bez3 = (P0, d0, P3, d3, n) => {            // 三次 Bézier：P0 沿 d0 出发、P3 沿 d3 到达（两端切向匹配）
+      const n0 = Math.hypot(d0[0], d0[1]) || 1, n3 = Math.hypot(d3[0], d3[1]) || 1;
+      const LL = Math.hypot(P3[0] - P0[0], P3[1] - P0[1]);
+      const c1 = [P0[0] + 0.45 * LL * d0[0] / n0, P0[1] + 0.45 * LL * d0[1] / n0];
+      const c2 = [P3[0] - 0.35 * LL * d3[0] / n3, P3[1] - 0.35 * LL * d3[1] / n3];
+      const pts = [];
+      for (let j = 0; j <= n; j++) {
+        const t = j / n, mt = 1 - t;
+        pts.push([mt * mt * mt * P0[0] + 3 * mt * mt * t * c1[0] + 3 * mt * t * t * c2[0] + t * t * t * P3[0],
+                  mt * mt * mt * P0[1] + 3 * mt * mt * t * c1[1] + 3 * mt * t * t * c2[1] + t * t * t * P3[1]]);
+      }
+      return pts;
+    };
+    const wa = solveW(Rlo), WH = 60, NBr = 150, N1A = 240;
+    const bPos = []; for (let j = 0; j <= NBr; j++) bPos.push(G(wa * Math.pow(WH / wa, j / NBr)));      // 正频段 ω:0⁺→+∞（红实）
+    const bNeg = []; for (let j = NBr; j >= 0; j--) bNeg.push(G(-wa * Math.pow(WH / wa, j / NBr)));     // 镜像段 ω:−∞→0⁻（蓝虚）
+    const arcD = [];                                                   // ∞ 补弧：∠+90°ν 顺时针扫 ν×180°（ν≥3 波纹分圈）
+    for (let j = 0; j <= N1A; j++) {
+      const t = j / N1A, ph = (90 * nu - 180 * nu * t) * Math.PI / 180, rr = Rarc * (1 + (nu >= 3 ? 0.08 : 0) * Math.sin(2 * Math.PI * t));
+      arcD.push([rr * Math.cos(ph), rr * Math.sin(ph)]);
+    }
+    const dGnum = w => { const d = 1e-6, gp = G(w + d), gm = G(w - d); return [(gp[0] - gm[0]) / (2 * d), (gp[1] - gm[1]) / (2 * d)]; };
+    const tA0 = [arcD[2][0] - arcD[0][0], arcD[2][1] - arcD[0][1]];
+    const tAE = [arcD[N1A][0] - arcD[N1A - 2][0], arcD[N1A][1] - arcD[N1A - 2][1]];
+    const cnN = bez3(bNeg[NBr], dGnum(-wa), arcD[0], tA0, 60);          // 衔接：镜像段端 → 弧起点
+    const cnP = bez3(arcD[N1A], tAE, bPos[0], dGnum(wa), 60);           // 衔接：弧终点 → 正频段端
+    const draw = (pts, col, w, dash, bl) => {
+      const p = mk("path", { d: pathD(pts.map(P)), fill: "none", stroke: col, "stroke-width": w, ...(dash ? { "stroke-dasharray": dash } : {}) });
+      if (bl) mk("animate", { attributeName: "stroke-opacity", values: "1;0.12;1", dur: "1.5s", repeatCount: "indefinite" }, p);
+    };
+    draw(bNeg, BLU, 2, "6 4.5");
+    draw(bPos, RED, 2.4);
+    draw(cnN, BLU, 2, "6 4.5"); draw(cnP, RED, 2.4);                    // 衔接段＝支路延伸至 ∞ 端：归入红/蓝
+    draw(arcD, ORG, 2.2, "8 5", true);                                  // 橙色闪烁只保留严格 ν×180° 的 ∞ 补弧
+    mk("circle", { cx: 85, cy: 76, r: 4.5, fill: "none", stroke: "#5B6B8C", "stroke-width": 1.8 });          // 高频端打结（ω=±∞ 收敛于原点）
+    arrowOn(bPos.map(P), 0.06, RED); arrowOn(bNeg.map(P), 0.94, BLU);   // 支路箭头放远端（|G|≈Rlo 处），避开原点打结区
+    af.forEach(f => arrowOn(arcD.map(P), f, ORG));
+    badge(bg[0], bg[1], bg[2]);
+  }
+  document.querySelectorAll("svg[data-icon]").forEach(s => drawIcon(s, +s.dataset.icon));
+});
+</script>
+</body>
+</html>

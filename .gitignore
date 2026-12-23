@@ -1,0 +1,9 @@
+# 本机播放辅助文件（不需要发布到 GitHub Pages）
+start.bat
+start_courseware.py
+server.js
+DEPLOY-部署说明.md
+__pycache__/
+
+# 本地临时文件
+*.part
